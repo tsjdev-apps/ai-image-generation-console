@@ -136,7 +136,7 @@ switch (provider)
 
         // Allow user to select which models to use
         List<string> availableModels =
-            [ModelTypes.DallE3, ModelTypes.GptImage1, ModelTypes.GptImage1Mini, ModelTypes.GptImage15];
+            [ModelTypes.GptImage1, ModelTypes.GptImage1Mini, ModelTypes.GptImage15, ModelTypes.GptImage2];
 
         List<string> selectedModels = ConsoleHelper.SelectMultipleFromOptions(
             availableModels,
@@ -309,33 +309,29 @@ Console.ReadKey();
 /// </summary>
 /// <param name="modelType">The model type identifier.</param>
 /// <returns>The configured ImageGenerationOptions, or null if the model type is unknown.</returns>
-static ImageGenerationOptions? GetImageGenerationOptions(string modelType)
+static ImageGenerationOptions? GetImageGenerationOptions(string modelType) => modelType switch
 {
-    return modelType switch
+    ModelTypes.GptImage1 => new()
     {
-        ModelTypes.DallE3 => new()
-        {
-            Size = GeneratedImageSize.W1792xH1024,
-            Quality = GeneratedImageQuality.Standard,
-            Style = GeneratedImageStyle.Vivid,
-            ResponseFormat = GeneratedImageFormat.Uri
-        },
-        ModelTypes.GptImage1 => new()
-        {
-            Size = GeneratedImageSize.W1536xH1024
-        },
-        ModelTypes.GptImage1Mini => new()
-        {
-            Size = GeneratedImageSize.W1536xH1024,
-            Quality = GeneratedImageQuality.Medium
-        },
-        ModelTypes.GptImage15 => new()
-        {
-            Size = GeneratedImageSize.W1536xH1024
-        },
-        _ => null
-    };
-}
+        Size = GeneratedImageSize.W1536xH1024
+    },
+    ModelTypes.GptImage1Mini => new()
+    {
+        Size = GeneratedImageSize.W1536xH1024,
+        Quality = GeneratedImageQuality.MediumQuality
+    },
+    ModelTypes.GptImage15 => new()
+    {
+        Size = GeneratedImageSize.W1536xH1024,
+        Quality = GeneratedImageQuality.MediumQuality
+    },
+    ModelTypes.GptImage2 => new()
+    {
+        Size = GeneratedImageSize.W1536xH1024,
+        Quality = GeneratedImageQuality.MediumQuality
+    },
+    _ => null
+};
 
 /// <summary>
 /// Handles API-specific errors with detailed messages for common HTTP status codes.

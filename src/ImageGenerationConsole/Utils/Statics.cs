@@ -36,12 +36,6 @@ internal static class Statics
     public static class ModelTypes
     {
         /// <summary>
-        /// DALL·E 3 model type identifier.
-        /// </summary>
-        public const string DallE3
-            = "dall-e-3";
-
-        /// <summary>
         /// GPT-Image-1 model type identifier.
         /// </summary>
         public const string GptImage1
@@ -58,6 +52,12 @@ internal static class Statics
         /// </summary>
         public const string GptImage15
             = "gpt-image-1.5";
+
+        /// <summary>
+        /// GPT-Image-2 model type identifier.
+        /// </summary>
+        public const string GptImage2
+            = "gpt-image-2";
 
         /// <summary>
         /// Gemini 2.5 Flash Image model identifier.
@@ -131,8 +131,8 @@ internal static class Statics
         public const string EnterDeployments
             = "[yellow]Enter your Azure OpenAI deployment names " +
               "(format: 'deploymentName:modelType', comma-separated):[/]\n" +
-              "[dim]Example: myDallE:dall-e-3,myGptImage:gpt-image-1[/]\n" +
-              "[dim]Supported model types: dall-e-3, gpt-image-1, gpt-image-1-mini, gpt-image-1.5[/]";
+              "[dim]Example: myGptImage2:gpt-image-2,myGptImage:gpt-image-1[/]\n" +
+              "[dim]Supported model types: gpt-image-1, gpt-image-1-mini, gpt-image-1.5, gpt-image-2[/]";
     }
 
     /// <summary>
@@ -212,8 +212,8 @@ internal static class Statics
         /// </summary>
         public const string UnknownModelType
             = "Unknown model type: '{0}'. " +
-              "Supported types: dall-e-3, gpt-image-1, " +
-              "gpt-image-1-mini, gpt-image-1.5. Skipping deployment '{1}'...";
+              "Supported types: gpt-image-1, gpt-image-1-mini, " +
+              "gpt-image-1.5, gpt-image-2. Skipping deployment '{1}'...";
 
         /// <summary>
         /// Message indicating no valid deployments were configured.

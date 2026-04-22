@@ -10,7 +10,7 @@ A powerful and user-friendly console application for generating images using AI 
 ## ✨ Features
 
 - 🌐 **Multi-Provider Support**: Seamlessly switch between Azure OpenAI, OpenAI, and Google AI (Gemini)
-- 🧠 **Multiple Model Support**: Generate images using DALL-E 3, GPT-Image-1, GPT-Image-1-Mini, GPT-Image-1.5, Gemini 2.5 Flash Image, and Gemini 3 Pro Image Preview
+- 🧠 **Multiple Model Support**: Generate images using GPT-Image-1, GPT-Image-1-Mini, GPT-Image-1.5, GPT-Image-2, Gemini 2.5 Flash Image, and Gemini 3 Pro Image Preview
 - ⚙️ **Customizable Settings**: Configure image size, quality, and style per model
 - 💾 **Automatic Saving**: Images are automatically saved to temporary files with timestamps
 - ⏱️ **Performance Tracking**: Real-time generation time tracking for each model
@@ -86,12 +86,12 @@ A powerful and user-friendly console application for generating images using AI 
 2. Enter your Azure OpenAI endpoint (e.g., `https://your-resource.openai.azure.com/`)
 3. Enter your Azure OpenAI API key (input will be masked)
 4. Specify your deployments in the format: `deploymentName:modelType`
-   - Example: `myDallE:dall-e-3,myGptImage:gpt-image-1`
+   - Example: `myGptImage2:gpt-image-2,myGptImage:gpt-image-1`
    - Supported model types:
-     - `dall-e-3`
      - `gpt-image-1`
      - `gpt-image-1-mini`
      - `gpt-image-1.5`
+     - `gpt-image-2`
 5. Enter your image generation prompt
 6. Wait for the images to be generated and saved
 
@@ -129,13 +129,6 @@ The console will display clickable file paths for easy access to the generated i
 
 ## 🧩 Model Configuration
 
-### DALL-E 3
-
-- **Size**: 1792x1024
-- **Quality**: Standard
-- **Style**: Vivid
-- **Format**: URL
-
 ### GPT-Image-1
 
 - **Size**: 1536x1024
@@ -151,7 +144,13 @@ The console will display clickable file paths for easy access to the generated i
 ### GPT-Image-1.5
 
 - **Size**: 1536x1024
-- **Quality**: Default
+- **Quality**: Medium
+- **Format**: Bytes (Azure) / Default (OpenAI)
+
+### GPT-Image-2
+
+- **Size**: 1536x1024
+- **Quality**: Medium
 - **Format**: Bytes (Azure) / Default (OpenAI)
 
 ## 🏗️ Architecture
@@ -193,6 +192,7 @@ The application handles various error scenarios gracefully:
 - 🗂️ **File System Errors**: Permission or I/O issues when saving files
 
 ## ✍️ Blog Post
+
 If you are more interested into details, please see the following posts on [medium.com](https://medium.com/@tsjdevapps) or in my [personal blog](https://www.tsjdev-apps.de):
 
 - [Building a Multi-Model Image Generation Console App with Azure OpenAI and OpenAI](https://medium.com/medialesson/building-a-multi-model-image-generation-console-app-with-azure-openai-and-openai-fa5b9b790e7e)
